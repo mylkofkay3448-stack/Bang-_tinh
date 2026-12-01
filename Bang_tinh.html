@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BẢNG TÍNH & TỒN KHO</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{padding:12px;background:#fff;color:#111827;font-size:16px;max-width:900px;margin:0 auto}
+h2{font-size:17px;font-weight:bold;margin:20px 0 10px;color:#1f2937}
+table{width:100%;border-collapse:collapse;margin-bottom:12px}
+th,td{border:1px solid #ccc;padding:8px 6px;font-size:15px;text-align:center}
+th{background:#f0f0f0;font-weight:bold}
+td input{width:100%;padding:8px 4px;border:none;font-size:15px;text-align:center;outline:none;background:transparent;color:#111827}
+td input:focus{background:#f8fafc;border-radius:4px}
+button{padding:10px 14px;border:none;border-radius:6px;font-size:15px;font-weight:bold;cursor:pointer;margin:4px}
+button.xanh{background:#0066cc;color:#fff}button.vang{background:#f59e0b;color:#fff}button.do{background:#ef4444;color:#fff}
+button.xoa-nho{background:#ef4444;color:#fff;border-radius:50%;width:32px;height:32px;padding:0;font-size:18px;font-weight:bold;line-height:1}
+.btn-tinh{width:28px;height:28px;padding:0;font-size:16px;border-radius:4px;margin-right:8px}
+.btn-tinh.bat{background:#28a745;color:#fff}.btn-tinh.tat{background:#ccc;color:#666}
+.tong-row{background:#fff9e6;font-weight:bold}.tong-row td:first-child{text-align:left;padding-left:8px;width:65%}.tong-row td:last-child{text-align:right;padding-right:12px}
+.tong-chung{background:#ffc107;font-weight:bold;font-size:18px}.tong-chung td:first-child{text-align:left;padding-left:12px}.tong-chung td:last-child{text-align:right;padding-right:12px;font-size:20px}
+.cong-don{background:#f0f9ff;font-weight:bold}
+.bang-chinh th:nth-child(1){width:24%}.bang-chinh th:nth-child(2),.bang-chinh th:nth-child(3),.bang-chinh th:nth-child(4),.bang-chinh th:nth-child(5){width:19%}
+.bang-chinh td:first-child input{text-align:left;padding-left:6px}
+.bang-tonkho th:nth-child(1){width:40%}.bang-tonkho th:nth-child(2){width:25%}.bang-tonkho th:nth-child(3){width:25%}.bang-tonkho th:nth-child(4){width:10%}
+.bang-tonkho .gia-tri{font-weight:bold;color:#111827}
+.ngaygio{font-size:14px;color:#555;text-align:center;background:#f8fafc;padding:8px;border:1px solid #ddd;border-radius:6px;margin-bottom:10px}
+.thongbao{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 20px;border-radius:6px;font-size:14px;z-index:9999;opacity:0;transition:opacity .25s;max-width:90%;text-align:center}
+.thongbao.hien{opacity:1}
+.history{display:none;border:1px solid #ddd;background:#f8fafc;padding:12px;border-radius:8px;margin:12px 0}
+.history-item{background:white;border:1px solid #ddd;border-radius:6px;padding:10px;margin:8px 0}
+.history-item button{margin-top:8px}
+.bang-tinh th:nth-child(1){width:58%}.bang-tinh th:nth-child(2){width:30%}.bang-tinh th:nth-child(3){width:12%}.bang-tinh .ketqua{font-weight:bold;background:#f0f9ff}.bang-tinh input{font-size:14px}
+@media(max-width:480px){body{padding:7px}th,td{padding:6px 3px;font-size:12px}td input{font-size:12px;padding:7px 2px}button{font-size:13px;padding:9px 10px}.bang-chinh th:nth-child(1){width:24%}.bang-chinh th:nth-child(2),.bang-chinh th:nth-child(3),.bang-chinh th:nth-child(4),.bang-chinh th:nth-child(5){width:19%}.xoa-nho{width:26px!important;height:26px!important}.btn-tinh{width:24px;height:24px;margin-right:4px}}
+</style>
+</head>
+<body>
+<div class="ngaygio">📅 Ngày giờ: <span id="ngayGio"></span></div>
+<h2>📊 BẢNG TÍNH CHÍNH</h2>
+<table class="bang-chinh"><thead><tr><th>Nội dung</th><th>Giá trị (A)</th><th>Cộng dồn (B)</th><th>Ghi chú (C)</th><th>Cộng dồn (D)</th></tr></thead>
+<tbody id="bodyChinh">
+<tr><td><input type="text" class="nd-chinh" value="1. Tiền mặt"></td><td><input type="text" class="gt-a" value="1260" oninput="capNhat()"></td><td class="cong-don cd-a">1.260</td><td><input type="text" class="gt-b" value="0" oninput="capNhat()"></td><td class="cong-don cd-b">0</td></tr>
+<tr><td><input type="text" class="nd-chinh" value="2. Tài khoản"></td><td><input type="text" class="gt-a" value="16" oninput="capNhat()"></td><td class="cong-don cd-a">1.276</td><td><input type="text" class="gt-b" value="0" oninput="capNhat()"></td><td class="cong-don cd-b">0</td></tr>
+<tr><td><input type="text" class="nd-chinh" value="3. Vinh, chưa nộp"></td><td><input type="text" class="gt-a" value="0" oninput="capNhat()"></td><td class="cong-don cd-a">1.276</td><td><input type="text" class="gt-b" value="320" oninput="capNhat()"></td><td class="cong-don cd-b">320</td></tr>
+<tr><td><input type="text" class="nd-chinh" value="4. Nhập hàng"></td><td><input type="text" class="gt-a" value="0" oninput="capNhat()"></td><td class="cong-don cd-a">1.276</td><td><input type="text" class="gt-b" value="-1580" oninput="capNhat()"></td><td class="cong-don cd-b">-1.260</td></tr>
+</tbody></table>
+<div style="text-align:center;margin:10px 0">
+<button class="xanh" onclick="themHang()">➕ Thêm hàng</button>
+<button class="vang" onclick="luuBan()">💾 Lưu bản</button>
+<button class="xanh" onclick="hienLichSu()">📚 Xem bảng lưu</button>
+</div>
+<div id="lichSu" class="history"><b>📚 BẢNG ĐÃ LƯU</b><div id="dsLichSu"></div><button class="do" onclick="dongLichSu()">Đóng</button></div>
+<h2>🧮 HÀNG PHÉP TÍNH</h2>
+<p style="font-size:13px;color:#555;margin-bottom:8px">Nhập phép tính như Excel: A1.D4= (dấu chấm là phép nhân), hoặc A1*D4=, 10×5, 100÷2, 50-8. Hỗ trợ + − × ÷ và tham chiếu A/B/C/D theo hàng bảng chính.</p>
+<table class="bang-tinh"><thead><tr><th>Phép tính</th><th>Kết quả</th><th>Xóa</th></tr></thead><tbody id="bodyTinh"></tbody></table>
+<div style="text-align:center;margin:8px 0"><button class="xanh" onclick="themHangTinh()">➕ Thêm hàng tính</button></div>
+<table style="width:100%;margin-top:10px">
+<tr class="tong-row"><td><button class="btn-tinh bat" id="btn-giatri" onclick="doiTrangThai('giatri')">✓</button> Tổng Giá trị</td><td id="val-giatri">1.276</td></tr>
+<tr class="tong-row"><td><button class="btn-tinh bat" id="btn-ghichu" onclick="doiTrangThai('ghichu')">✓</button> Tổng Ghi chú</td><td id="val-ghichu">-1.260</td></tr>
+<tr class="tong-row"><td><button class="btn-tinh bat" id="btn-tonkho" onclick="doiTrangThai('tonkho')">✓</button> Tổng Tồn kho</td><td id="val-tonkho">0</td></tr>
+<tr class="tong-chung"><td>TỔNG CHUNG</td><td id="tong-chung">16</td></tr>
+</table>
+<h2>📦 BẢNG TỒN KHO</h2>
+<table class="bang-tonkho" id="bangTonKho"><thead><tr><th>Tên hàng</th><th>Số lượng</th><th>Giá trị</th><th>Xóa</th></tr></thead><tbody id="bodyTonKho">
+<tr data-dongia="280"><td><input type="text" class="ten-hang" value="18" readonly style="background:#f9fafb"></td><td><input type="text" class="so-luong" placeholder="Nhập số lượng" oninput="tinhGiaTriDong(this);capNhat()"></td><td><input type="text" class="gia-tri" readonly></td><td><button class="xoa-nho" onclick="xoaTK(this)">×</button></td></tr>
+<tr data-dongia="220"><td><input type="text" class="ten-hang" value="17" readonly style="background:#f9fafb"></td><td><input type="text" class="so-luong" placeholder="Nhập số lượng" oninput="tinhGiaTriDong(this);capNhat()"></td><td><input type="text" class="gia-tri" readonly></td><td><button class="xoa-nho" onclick="xoaTK(this)">×</button></td></tr>
+<tr data-dongia="330"><td><input type="text" class="ten-hang" value="22" readonly style="background:#f9fafb"></td><td><input type="text" class="so-luong" placeholder="Nhập số lượng" oninput="tinhGiaTriDong(this);capNhat()"></td><td><input type="text" class="gia-tri" readonly></td><td><button class="xoa-nho" onclick="xoaTK(this)">×</button></td></tr>
+<tr data-dongia="220"><td><input type="text" class="ten-hang" value="Bi 50" readonly style="background:#f9fafb"></td><td><input type="text" class="so-luong" placeholder="Nhập số lượng" oninput="tinhGiaTriDong(this);capNhat()"></td><td><input type="text" class="gia-tri" readonly></td><td><button class="xoa-nho" onclick="xoaTK(this)">×</button></td></tr>
+</tbody></table>
+<div style="text-align:center;margin:10px 0"><button class="xanh" onclick="themHangTon()">➕ Thêm hàng tồn kho</button></div>
+<div id="thongbao" class="thongbao"></div>
+<script>
+const STORAGE_KEY='bangTinhTonKho_v1';
+var tinhVaoTongChung={giatri:true,ghichu:true,tonkho:true};
+var calcCounter=0;
+function dinhDangSo(n){return Number(n||0).toLocaleString('vi-VN',{maximumFractionDigits:2})}
+function parseSo(val){
+  if(val===null||val===undefined||String(val).trim()==='')return 0;
+  var s=String(val).trim().replace(/\s/g,'');
+  if(s.includes('.')&&s.includes(',')){
+    if(s.lastIndexOf('.')>s.lastIndexOf(','))s=s.replace(/,/g,'');
+    else s=s.replace(/\./g,'').replace(',','.');
+  }else if(s.includes(',')){s=s.replace(',','.');}
+  else if(/^[-+]?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,'');}
+  var n=Number(s);return Number.isFinite(n)?n:0;
+}
+// Số lượng tồn kho cho phép số thập phân: 2.5 hoặc 2,5 đều được hiểu là hai phẩy năm.
+function parseSoLuong(val){return parseSo(val)}
+function tb(msg){var el=document.getElementById('thongbao');el.textContent=msg;el.classList.add('hien');setTimeout(()=>el.classList.remove('hien'),2000)}
+function capNhatDongHo(){document.getElementById('ngayGio').textContent=new Date().toLocaleString('vi-VN')}
+setInterval(capNhatDongHo,1000);capNhatDongHo();
+function doiTrangThai(loai){tinhVaoTongChung[loai]=!tinhVaoTongChung[loai];var btn=document.getElementById('btn-'+loai);if(tinhVaoTongChung[loai]){btn.textContent='✓';btn.classList.add('bat');btn.classList.remove('tat')}else{btn.textContent='−';btn.classList.remove('bat');btn.classList.add('tat')}capNhat()}
+function rowHasData(row){var name=row.querySelector('.nd-chinh').value.trim();var a=row.querySelector('.gt-a').value.trim();var b=row.querySelector('.gt-b').value.trim();var label=name.replace(/^\s*\d+\.\s*/, '').trim();return label!==''||a!==''||b!==''}
+function capNhatCongDon(){var rows=document.querySelectorAll('#bodyChinh tr');var tongA=0,tongB=0;rows.forEach(row=>{var a=parseSo(row.querySelector('.gt-a').value),b=parseSo(row.querySelector('.gt-b').value);tongA+=a;tongB+=b;row.querySelector('.cd-a').textContent=rowHasData(row)?dinhDangSo(tongA):'';row.querySelector('.cd-b').textContent=rowHasData(row)?dinhDangSo(tongB):''});return{tongA,tongB}}
+function tinhGiaTriDong(input){var row=input.closest('tr'),sl=parseSoLuong(input.value),dg=parseSo(row.getAttribute('data-dongia'));row.querySelector('.gia-tri').value=input.value.trim()===''?'':dinhDangSo(sl*dg)}
+function tongTonKho(){var t=0;document.querySelectorAll('#bodyTonKho .gia-tri').forEach(i=>{if(i.value)t+=parseSo(i.value)});return t}
+function capNhat(){var {tongA,tongB}=capNhatCongDon(),tongTK=tongTonKho();document.getElementById('val-giatri').textContent=dinhDangSo(tongA);document.getElementById('val-ghichu').textContent=dinhDangSo(tongB);document.getElementById('val-tonkho').textContent=dinhDangSo(tongTK);var tong=0;if(tinhVaoTongChung.giatri)tong+=tongA;if(tinhVaoTongChung.ghichu)tong+=tongB;if(tinhVaoTongChung.tonkho)tong+=tongTK;document.getElementById('tong-chung').textContent=dinhDangSo(tong);capNhatTatCaTinh();autoSave()}
+function themHang(){var tbody=document.getElementById('bodyChinh'),stt=tbody.children.length+1,tr=document.createElement('tr');tr.innerHTML=`<td><input type="text" class="nd-chinh" value="${stt}. "></td><td><input type="text" class="gt-a" value="" oninput="capNhat()"></td><td class="cong-don cd-a"></td><td><input type="text" class="gt-b" value="" oninput="capNhat()"></td><td class="cong-don cd-b"></td>`;tbody.appendChild(tr);capNhat();tb('Đã thêm hàng')}
+function xoaHang(btn){btn.closest('tr').remove();capNhat();tb('Đã xóa hàng')}
+function xoaTK(btn){btn.closest('tr').remove();capNhat();tb('Đã xóa hàng tồn kho')}
+function themHangTon(){var tr=document.createElement('tr');tr.setAttribute('data-dongia','0');tr.innerHTML=`<td><input type="text" class="ten-hang" placeholder="Tên hàng" oninput="capNhat()"></td><td><input type="text" class="so-luong" placeholder="Số lượng" oninput="tinhGiaTriDong(this);capNhat()"></td><td><input type="text" class="gia-tri" placeholder="Thành tiền" readonly></td><td><button class="xoa-nho" onclick="xoaTK(this)">×</button></td>`;var name=tr.querySelector('.ten-hang');name.addEventListener('change',()=>{var price=prompt('Nhập đơn giá cho hàng '+(name.value||'mới')+':','0');tr.setAttribute('data-dongia',String(parseSo(price)));tinhGiaTriDong(tr.querySelector('.so-luong'));capNhat()});document.getElementById('bodyTonKho').appendChild(tr);capNhat();tb('Đã thêm hàng tồn kho')}
+function cellValue(col,rowNum){var row=document.querySelectorAll('#bodyChinh tr')[rowNum-1];if(!row)return 0;var cls={A:'.gt-a',B:'.cd-a',C:'.gt-b',D:'.cd-b'}[col];if(!cls)return 0;var el=row.querySelector(cls);return parseSo(el?el.value!==undefined?el.value:el.textContent:0)}
+function evalFormula(raw){var expr=String(raw||'').trim().replace(/=$/,'').replace(/×|x|X/g,'*').replace(/÷/g,'/');if(!expr)return '';expr=expr.replace(/([A-Da-d][1-9]\d*)\.([A-Da-d][1-9]\d*)/g,'$1*$2');expr=expr.replace(/([A-Da-d])([1-9]\d*)/g,(m,c,r)=>String(cellValue(c.toUpperCase(),Number(r))));expr=expr.replace(/[^0-9+\-*/().\s]/g,'');if(!expr)return 'Lỗi';try{var tokens=expr.match(/\d+(?:\.\d+)?|[()+\-*/]/g)||[];var pos=0;function factor(){var t=tokens[pos++];if(t==='('){var v=add();if(tokens[pos++]!==')')throw Error();return v}if(t==='-')return -factor();if(t==='+')return factor();if(t===undefined||!/^\d/.test(t))throw Error();return Number(t)}function mul(){var v=factor();while(tokens[pos]==='*'||tokens[pos]==='/'){var op=tokens[pos++],b=factor();v=op==='*'?v*b:v/b}return v}function add(){var v=mul();while(tokens[pos]==='+'||tokens[pos]==='-'){var op=tokens[pos++],b=mul();v=op==='+'?v+b:v-b}return v}var result=add();if(pos!==tokens.length||!Number.isFinite(result))return 'Lỗi';return dinhDangSo(result)}catch(e){return 'Lỗi'}}
+function themHangTinh(value=''){var tr=document.createElement('tr');tr.dataset.calcId=String(++calcCounter);tr.innerHTML=`<td><input type="text" class="cong-thuc" placeholder="Ví dụ: A1.D4=" oninput="capNhatTinh(this)"></td><td class="ketqua">—</td><td><button class="xoa-nho" onclick="xoaHangTinh(this)">×</button></td>`;tr.querySelector('.cong-thuc').value=value;document.getElementById('bodyTinh').appendChild(tr);capNhatTinh(tr.querySelector('.cong-thuc'));autoSave()}
+function capNhatTinh(input){var row=input.closest('tr');row.querySelector('.ketqua').textContent=evalFormula(input.value);autoSave()}
+function capNhatTatCaTinh(){document.querySelectorAll('#bodyTinh .cong-thuc').forEach(input=>{input.closest('tr').querySelector('.ketqua').textContent=evalFormula(input.value)})}
+function xoaHangTinh(btn){btn.closest('tr').remove();capNhatTatCaTinh();autoSave();tb('Đã xóa hàng tính và kết quả')}
+function getState(){return{savedAt:new Date().toLocaleString('vi-VN'),main:[...document.querySelectorAll('#bodyChinh tr')].map(r=>({name:r.querySelector('.nd-chinh').value,a:r.querySelector('.gt-a').value,b:r.querySelector('.gt-b').value})),stock:[...document.querySelectorAll('#bodyTonKho tr')].map(r=>({name:r.querySelector('.ten-hang').value,qty:r.querySelector('.so-luong').value,price:r.getAttribute('data-dongia'),value:r.querySelector('.gia-tri').value})),flags:{...tinhVaoTongChung},calculations:[...document.querySelectorAll('#bodyTinh .cong-thuc')].map(i=>i.value)}}
+function applyState(s){document.getElementById('bodyChinh').innerHTML='';(s.main||[]).forEach((x,i)=>{var tr=document.createElement('tr');tr.innerHTML=`<td><input type="text" class="nd-chinh"></td><td><input type="text" class="gt-a" oninput="capNhat()"></td><td class="cong-don cd-a">0</td><td><input type="text" class="gt-b" oninput="capNhat()"></td><td class="cong-don cd-b">0</td>`;tr.querySelector('.nd-chinh').value=x.name;tr.querySelector('.gt-a').value=x.a;tr.querySelector('.gt-b').value=x.b;document.getElementById('bodyChinh').appendChild(tr)});document.getElementById('bodyTonKho').innerHTML='';(s.stock||[]).forEach(x=>{var tr=document.createElement('tr');tr.setAttribute('data-dongia',x.price||0);tr.innerHTML=`<td><input type="text" class="ten-hang"></td><td><input type="text" class="so-luong" placeholder="Nhập số lượng" oninput="tinhGiaTriDong(this);capNhat()"></td><td><input type="text" class="gia-tri" readonly></td><td><button class="xoa-nho" onclick="xoaTK(this)">×</button></td>`;tr.querySelector('.ten-hang').value=x.name;tr.querySelector('.so-luong').value=x.qty;tr.querySelector('.gia-tri').value=x.value;document.getElementById('bodyTonKho').appendChild(tr)});tinhVaoTongChung={...tinhVaoTongChung,...(s.flags||{})};Object.keys(tinhVaoTongChung).forEach(k=>{var b=document.getElementById('btn-'+k);b.textContent=tinhVaoTongChung[k]?'✓':'−';b.classList.toggle('bat',tinhVaoTongChung[k]);b.classList.toggle('tat',!tinhVaoTongChung[k])});document.getElementById('bodyTinh').innerHTML='';(s.calculations||[]).forEach(v=>themHangTinh(v));capNhat()}
+function autoSave(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(getState()))}catch(e){}}
+function luuBan(){var s=getState(),hist=[];try{hist=JSON.parse(localStorage.getItem(STORAGE_KEY+'_history')||'[]')}catch(e){}hist.unshift(s);hist=hist.slice(0,50);localStorage.setItem(STORAGE_KEY+'_history',JSON.stringify(hist));autoSave();tb('Đã lưu bảng lúc '+s.savedAt)}
+function hienLichSu(){var hist=[];try{hist=JSON.parse(localStorage.getItem(STORAGE_KEY+'_history')||'[]')}catch(e){}var box=document.getElementById('dsLichSu');box.innerHTML='';if(!hist.length){box.textContent='Chưa có bảng nào được lưu.'}else hist.forEach((s,i)=>{var d=document.createElement('div');d.className='history-item';d.innerHTML=`<b>${s.savedAt||'Bảng đã lưu'}</b><br><button class="xanh" onclick="xemBanLuu(${i})">Mở bảng này</button>`;box.appendChild(d)});document.getElementById('lichSu').style.display='block';document.getElementById('lichSu').scrollIntoView({behavior:'smooth'})}
+function xemBanLuu(i){var hist=JSON.parse(localStorage.getItem(STORAGE_KEY+'_history')||'[]');if(hist[i]){applyState(hist[i]);tb('Đã mở bảng lưu')}}
+function dongLichSu(){document.getElementById('lichSu').style.display='none'}
+window.addEventListener('beforeunload',autoSave);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')autoSave()});
+(function khoiTao(){try{var s=JSON.parse(localStorage.getItem(STORAGE_KEY));if(s)applyState(s);else{themHangTinh();capNhat()}}catch(e){themHangTinh();capNhat()}})();
+</script>
+</body>
+</html>
